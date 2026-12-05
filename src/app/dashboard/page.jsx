@@ -659,7 +659,12 @@ export default function BuilderPortalPage() {
   };
 
   useEffect(() => {
-    if (authStatus !== "authenticated" || activeTab !== "team") return;
+    if (
+      authStatus !== "authenticated" ||
+      (activeTab !== "team" && activeTab !== "traction")
+    ) {
+      return;
+    }
     const timer = setTimeout(() => {
       void refreshTeamAndProject();
     }, 0);
@@ -1299,8 +1304,9 @@ export default function BuilderPortalPage() {
                 key={activeTab}
                 className="motion-safe:animate-[heroFadeUp_220ms_ease-out]"
               >
-                {/* ONBOARDING BANNER IF TEAM OR PROJECT NOT SET */}
-                {(needsTeam || needsProject) && (
+                {/* ONBOARDING BANNER IF TEAM OR PROJECT NOT SET (HOME & VIEW TEAM ONLY) */}
+                {(needsTeam || needsProject) &&
+                  (activeTab === "home" || activeTab === "team") && (
                   <section className="mb-6 rounded-[20px] border border-primary bg-surface p-6">
                     <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">
                       PROGRAM ONBOARDING · UNLOCK LEVEL 01
@@ -1445,7 +1451,8 @@ export default function BuilderPortalPage() {
                   </section>
                 )}
 
-                {needsTeam && (
+                {needsTeam &&
+                  (activeTab === "home" || activeTab === "team") && (
                   <div className="mb-6">
                     <JoinTeamCard
                       defaultName={project.founderName || ""}
